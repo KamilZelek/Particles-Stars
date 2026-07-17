@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://uw7w4gtlqb3c"]
+
+[ext_resource type="Script" uid="uid://dc7bpe14ouuuo" path="res://galaxy_manager.gd" id="1_t6twi"]
+[ext_resource type="Shader" uid="uid://b57sfmes6mdvh" path="res://Shaders/star_render.gdshader" id="2_jwy3p"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3gngh"]
+render_priority = 0
+shader = ExtResource("2_jwy3p")
+
+[sub_resource type="SphereMesh" id="SphereMesh_t6twi"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_yf5fn"]
+transform_format = 1
+custom_aabb = AABB(-5000, -5000, -5000, 10000, 10000, 10000)
+mesh = SubResource("SphereMesh_t6twi")
+
+[sub_resource type="Environment" id="Environment_g4v7s"]
+background_mode = 1
+
+[node name="GalaxyManager" type="Node3D" unique_id=1467967682 node_paths=PackedStringArray("multimesh_instance", "black_hole")]
+script = ExtResource("1_t6twi")
+multimesh_instance = NodePath("StarField")
+black_hole = NodePath("Marker3D")
+
+[node name="StarField" type="MultiMeshInstance3D" parent="." unique_id=1712938893]
+material_override = SubResource("ShaderMaterial_3gngh")
+multimesh = SubResource("MultiMesh_yf5fn")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1773438569]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1671381079]
+environment = SubResource("Environment_g4v7s")

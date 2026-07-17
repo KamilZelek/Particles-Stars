@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://bbp00ayrs60aq"
+path="res://.godot/imported/cosmic_physics.glsl-11ea4ed29270bc6689dd3baea949038b.res"
+
+[deps]
+
+source_file="res://Shaders/cosmic_physics.glsl"
+dest_files=["res://.godot/imported/cosmic_physics.glsl-11ea4ed29270bc6689dd3baea949038b.res"]
+
+[params]
+
